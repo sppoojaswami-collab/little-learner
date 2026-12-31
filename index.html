@@ -6,148 +6,133 @@
 <meta name="theme-color" content="#f5efff">
 <title>Little Learners</title>
 <style>
-:root{--ink:#30205f;--purple:#7542cf;--pink:#ffe2ef;--yellow:#ffe66d;--paper:#fff;--gap:clamp(4px,1vw,10px)}
+:root{--ink:#30205f;--purple:#7542cf;--pink:#ffe2ef;--gap:clamp(3px,.8vw,8px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{background:linear-gradient(145deg,#e7f1ff,#fce8f2);font-family:system-ui,-apple-system,sans-serif;color:var(--ink);overscroll-behavior:none}
 button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
-#app{height:100dvh;min-height:0;width:min(100%,1000px);margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;overflow:hidden}
-header{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:clamp(18px,4vw,27px);margin:0;font-weight:950}
-.topbtn,.modebtn,.navbtn{border:0;border-radius:14px;background:white;padding:9px 14px;font-weight:850;box-shadow:0 2px 8px #30205f16}
+#app{height:100dvh;width:min(100%,1000px);margin:auto;padding:max(6px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;overflow:hidden}
+header{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font-size:clamp(17px,3.8vw,25px);margin:0;font-weight:950}
+.headright{display:flex;gap:6px;align-items:center}
+.topbtn,.navbtn{border:0;border-radius:12px;background:white;padding:8px 11px;font-size:clamp(12px,2.7vw,15px);font-weight:900;box-shadow:0 2px 8px #30205f16;white-space:nowrap}
 #screen{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.hidden{display:none!important}
 .home{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
 .modecard{border:3px solid white;border-radius:25px;background:#fff;box-shadow:0 5px 16px #30205f18;font-size:clamp(22px,5vw,36px);font-weight:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:150px}
 .modecard span{font-size:clamp(44px,10vw,76px)}
-.gridpage{height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
-.pageTitle{text-align:center;font-weight:950;font-size:clamp(18px,4vw,25px);margin:0}
+.gridpage{height:100%;display:flex;flex-direction:column;gap:7px;min-height:0}
+.pageTitle{text-align:center;font-weight:950;font-size:clamp(16px,3.6vw,22px);margin:0}
 .pickgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.pick{border:3px solid white;border-radius:17px;background:#fff;box-shadow:0 3px 9px #30205f14;font-size:clamp(24px,6vw,48px);font-weight:1000}
-.pick:active,.tile:active{transform:scale(.96)}
-.detail{height:100%;min-height:0;display:flex;flex-direction:column;gap:7px}
-.detailtop{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between}
-.progress{font-size:13px;font-weight:850;opacity:.8}
+.pick{border:2px solid white;border-radius:13px;background:#fff;box-shadow:0 3px 9px #30205f14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;padding:1px}
+.pick .pickletter{font-size:clamp(18px,4vw,35px);line-height:1;font-weight:1000}
+.pick .pickpic{font-size:clamp(18px,3.6vw,31px);line-height:1.05}
+.pick .pickword{font-size:clamp(8px,1.35vw,11px);font-weight:850;line-height:1;white-space:nowrap}
+.detail{height:100%;min-height:0;display:flex;flex-direction:column;gap:5px}
+.detailtop{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:space-between}
+.progress{font-size:12px;font-weight:850;opacity:.8}
 .board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap);touch-action:pan-y;user-select:none}
-.tile{border:2px solid white;border-radius:clamp(9px,2vw,18px);background:#fff;box-shadow:0 3px 10px #30205f14;display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;overflow:hidden}
-.tile .pic{font-size:clamp(23px,6.1vw,54px);line-height:1.05}
-.tile .word{font-size:clamp(9px,1.8vw,14px);line-height:1.05;text-align:center;overflow-wrap:anywhere;font-weight:850}
-.centerbutton{grid-column:2/4;grid-row:2/4;border:4px solid white;border-radius:22px;background:#fff1a8;box-shadow:0 4px 14px #30205f20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0}
-.big{font-size:clamp(58px,15vw,125px);line-height:.95;font-weight:1000;color:var(--purple);text-shadow:3px 4px 0 var(--pink)}
-.phonics{font-size:clamp(12px,2.4vw,18px);font-weight:950}
+.tile{border:2px solid white;border-radius:clamp(8px,1.7vw,15px);background:#fff;box-shadow:0 3px 10px #30205f14;display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px;overflow:hidden}
+.tile .pic{font-size:clamp(27px,7vw,65px);line-height:1.02}
+.tile .word{font-size:clamp(9px,1.7vw,14px);line-height:1.05;text-align:center;overflow-wrap:anywhere;font-weight:900}
+.centerbutton{grid-column:2/4;grid-row:2/4;border:4px solid white;border-radius:20px;background:#fff1a8;box-shadow:0 4px 14px #30205f20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;overflow:hidden}
+.big{font-size:clamp(52px,13vw,112px);line-height:.92;font-weight:1000;color:var(--purple);text-shadow:3px 4px 0 var(--pink)}
+.primarypic{font-size:clamp(24px,5.5vw,46px);line-height:1}
+.primaryword{font-size:clamp(11px,2.2vw,17px);font-weight:950;line-height:1.05}
 .numberdots{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;max-width:100%;max-height:70%;overflow:hidden}
 .dot{width:clamp(5px,1.25vw,10px);height:clamp(5px,1.25vw,10px);border-radius:50%;background:#4b91e8;display:block}
 .numlabel{font-size:clamp(9px,1.7vw,13px);font-weight:900}
-.bottom{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;gap:10px}
-.navbtn{padding:7px 13px}
+.bottom{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;gap:10px}
+.navbtn{padding:5px 14px}
 @media(max-width:600px){
- #app{padding-left:7px;padding-right:7px;gap:6px}
- header{height:42px;flex-basis:42px}
+ #app{padding-left:5px;padding-right:5px;gap:4px}
+ header{height:40px;flex-basis:40px}
+ .headright{gap:4px}
+ .topbtn{padding:7px 8px}
  .pickgrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}
- .pick{border-radius:12px}
- .tile .pic{font-size:clamp(20px,7vw,42px)}
- .tile .word{font-size:clamp(8px,2.5vw,11px)}
- .big{font-size:clamp(54px,17vw,100px)}
- .centerbutton{border-radius:16px;border-width:3px}
- .topbtn{padding:8px 11px}
+ .pick{border-radius:10px}
+ .pick .pickletter{font-size:clamp(19px,5.2vw,29px)}
+ .pick .pickpic{font-size:clamp(17px,4.6vw,27px)}
+ .pick .pickword{font-size:clamp(8px,2vw,10px)}
+ .tile .pic{font-size:clamp(25px,8vw,45px)}
+ .tile .word{font-size:clamp(8px,2.3vw,11px)}
+ .big{font-size:clamp(48px,15vw,88px)}
+ .primarypic{font-size:clamp(22px,6vw,36px)}
+ .primaryword{font-size:clamp(10px,2.8vw,14px)}
+ .centerbutton{border-radius:15px;border-width:3px}
 }
-@media(max-height:500px) and (orientation:landscape){
- #app{padding-top:4px;padding-bottom:4px;gap:3px}
- header{height:34px;flex-basis:34px}
- h1{font-size:18px}
- .detail{gap:3px}
- .detailtop,.bottom{height:27px;flex-basis:27px}
- .tile .pic{font-size:clamp(18px,5vw,34px)}
- .tile .word{font-size:9px}
- .big{font-size:clamp(48px,12vh,72px)}
+@media(max-height:520px) and (orientation:landscape){
+ #app{padding-top:3px;padding-bottom:3px;gap:2px}
+ header{height:32px;flex-basis:32px}
+ .detail{gap:2px}
+ .detailtop,.bottom{height:23px;flex-basis:23px}
+ .tile .pic{font-size:clamp(17px,5vh,31px)}
+ .tile .word{font-size:8px}
+ .big{font-size:clamp(42px,11vh,66px)}
+ .primarypic{font-size:22px}
+ .primaryword{font-size:10px}
 }
 </style>
 </head>
-<body>
-<div id="app">
-<header>
- <h1>🌈 Little Learners</h1>
- <button class="topbtn" id="homeBtn">⌂ Home</button>
-</header>
-<div id="screen"></div>
-</div>
+<body><div id="app">
+<header><h1>🌈 Little Learners</h1><div class="headright"><button class="topbtn" id="speedBtn">🐢 Slow</button><button class="topbtn" id="homeBtn">⌂ Home</button></div></header>
+<div id="screen"></div></div>
 <script>
-const DATA={"letters": {"A": [["🍎", "Apple"], ["🐜", "Ant"], ["✈️", "Aeroplane"], ["🐊", "Alligator"], ["🥑", "Avocado"], ["⚓", "Anchor"], ["🏹", "Arrow"], ["🧑‍🚀", "Astronaut"], ["🚑", "Ambulance"]], "B": [["⚽", "Ball"], ["🐻", "Bear"], ["🍌", "Banana"], ["🦋", "Butterfly"], ["🚌", "Bus"], ["🐝", "Bee"], ["🚲", "Bicycle"], ["📚", "Book"], ["🛏️", "Bed"]], "C": [["🐱", "Cat"], ["🚗", "Car"], ["🍰", "Cake"], ["🐄", "Cow"], ["🥕", "Carrot"], ["🕯️", "Candle"], ["🦀", "Crab"], ["☁️", "Cloud"], ["🐪", "Camel"]], "D": [["🐶", "Dog"], ["🦆", "Duck"], ["🍩", "Doughnut"], ["🦖", "Dinosaur"], ["🥁", "Drum"], ["🚪", "Door"], ["🐬", "Dolphin"], ["🦌", "Deer"], ["💎", "Diamond"]], "E": [["🐘", "Elephant"], ["🥚", "Egg"], ["🦅", "Eagle"], ["👂", "Ear"], ["✉️", "Envelope"], ["🌍", "Earth"], ["🧝", "Elf"], ["🧽", "Eraser"], ["🚪", "Exit"]], "F": [["🐟", "Fish"], ["🦊", "Fox"], ["🌸", "Flower"], ["🐸", "Frog"], ["🍟", "Fries"], ["🚒", "Fire truck"], ["🪶", "Feather"], ["🍴", "Fork"], ["🦩", "Flamingo"]], "G": [["🦒", "Giraffe"], ["🍇", "Grapes"], ["🐐", "Goat"], ["🎸", "Guitar"], ["🎁", "Gift"], ["🦍", "Gorilla"], ["🧤", "Glove"], ["👻", "Ghost"], ["🌎", "Globe"]], "H": [["🏠", "House"], ["🐴", "Horse"], ["🎩", "Hat"], ["❤️", "Heart"], ["🦔", "Hedgehog"], ["🚁", "Helicopter"], ["🍯", "Honey"], ["🔨", "Hammer"], ["🐹", "Hamster"]], "I": [["🍦", "Ice cream"], ["🧊", "Ice"], ["🦎", "Iguana"], ["🖋️", "Ink"], ["🏝️", "Island"], ["🐞", "Insect"], ["🫒", "Olive"], ["🧲", "Iron"], ["🍨", "Ice lolly"]], "J": [["🧃", "Juice"], ["🧥", "Jacket"], ["🪼", "Jellyfish"], ["🫙", "Jar"], ["💎", "Jewel"], ["🛩️", "Jet"], ["🤹", "Juggler"], ["🪇", "Jingle bells"], ["🧩", "Jigsaw"]], "K": [["🪁", "Kite"], ["🔑", "Key"], ["🐨", "Koala"], ["🥝", "Kiwi"], ["👑", "King"], ["🥋", "Karate suit"], ["🦘", "Kangaroo"], ["🧶", "Knitting"], ["🍴", "Kitchen fork"]], "L": [["🦁", "Lion"], ["🍋", "Lemon"], ["🦎", "Lizard"], ["💡", "Lamp"], ["🍃", "Leaf"], ["🦞", "Lobster"], ["🪜", "Ladder"], ["🔒", "Lock"], ["🚂", "Locomotive"]], "M": [["🐵", "Monkey"], ["🌙", "Moon"], ["🥛", "Milk"], ["🍄", "Mushroom"], ["🗺️", "Map"], ["🧤", "Mitten"], ["🚇", "Metro"], ["🪞", "Mirror"], ["🥭", "Mango"]], "N": [["🪺", "Nest"], ["👃", "Nose"], ["📰", "Newspaper"], ["📓", "Notebook"], ["🌰", "Nut"], ["🪡", "Needle"], ["🪢", "Net"], ["🌃", "Night"], ["🧭", "Navigation"]], "O": [["🐙", "Octopus"], ["🍊", "Orange"], ["🦉", "Owl"], ["🧅", "Onion"], ["🦦", "Otter"], ["🥣", "Oatmeal"], ["🎻", "Orchestra"], ["🛟", "Ocean ring"], ["🛢️", "Oil drum"]], "P": [["🐼", "Panda"], ["🍕", "Pizza"], ["🐧", "Penguin"], ["✏️", "Pencil"], ["🦜", "Parrot"], ["🥞", "Pancake"], ["🚓", "Police car"], ["🌴", "Palm tree"], ["🫛", "Peas"]], "Q": [["👸", "Queen"], ["🪶", "Quill"], ["🧵", "Quilt"], ["🪙", "Quarter"], ["❓", "Question mark"], ["🦆", "Quacking duck"], ["🧪", "Quartz"], ["🛏️", "Quilted bed"], ["🧀", "Quesadilla"]], "R": [["🐰", "Rabbit"], ["🌈", "Rainbow"], ["🚀", "Rocket"], ["🤖", "Robot"], ["🌹", "Rose"], ["🍚", "Rice"], ["🦏", "Rhino"], ["📻", "Radio"], ["🛼", "Roller skate"]], "S": [["☀️", "Sun"], ["⭐", "Star"], ["🐍", "Snake"], ["🚢", "Ship"], ["🍓", "Strawberry"], ["🧦", "Sock"], ["🐑", "Sheep"], ["🥪", "Sandwich"], ["🛷", "Sled"]], "T": [["🐯", "Tiger"], ["🚂", "Train"], ["🌳", "Tree"], ["🍅", "Tomato"], ["🐢", "Turtle"], ["🧸", "Teddy bear"], ["☎️", "Telephone"], ["🦃", "Turkey"], ["🪥", "Toothbrush"]], "U": [["☂️", "Umbrella"], ["🦄", "Unicorn"], ["🩳", "Underwear"], ["🪕", "Ukulele"], ["🦅", "Upland bird"], ["🧅", "Unpeeled onion"], ["🧑‍🚒", "Uniform"], ["🫗", "Urn"], ["🦔", "Urchin"]], "V": [["🚐", "Van"], ["🎻", "Violin"], ["🌋", "Volcano"], ["🥕", "Vegetable"], ["🦅", "Vulture"], ["🦺", "Vest"], ["🏐", "Volleyball"], ["🌷", "Violet"], ["🧇", "Vanilla waffle"]], "W": [["🐳", "Whale"], ["🍉", "Watermelon"], ["⌚", "Watch"], ["🐺", "Wolf"], ["🪱", "Worm"], ["🪟", "Window"], ["🧇", "Waffle"], ["🛞", "Wheel"], ["🧤", "Winter glove"]], "X": [["🎼", "Xylophone"], ["🩻", "X-ray"], ["❌", "X mark"], ["🦴", "X-ray bone"], ["💡", "Xenon lamp"], ["🌱", "Xylem"], ["🎸", "X-shaped guitar"], ["🧩", "X puzzle"], ["🪘", "Xylophone drum"]], "Y": [["🪀", "Yo-yo"], ["🧶", "Yarn"], ["🛥️", "Yacht"], ["🧘", "Yoga"], ["🥛", "Yoghurt"], ["🟡", "Yellow ball"], ["🐃", "Yak"], ["🌱", "Young plant"], ["🪺", "Yard nest"]], "Z": [["🦓", "Zebra"], ["🤐", "Zipper"], ["0️⃣", "Zero"], ["🦁", "Zoo lion"], ["⚡", "Zap"], ["🧟", "Zombie"], ["🧦", "Zigzag sock"], ["🛌", "Zzz sleep"], ["🦒", "Zoo giraffe"]]}};
+const DATA={"letters":{"A":[["🐜","Ant"],["✈️","Aeroplane"],["🐊","Alligator"],["🥑","Avocado"],["⚓","Anchor"],["🏹","Arrow"],["🧑‍🚀","Astronaut"],["🚑","Ambulance"],["🍍","Pineapple"],["🪓","Axe"],["🎨","Art"],["🧸","Apron"]],"B":[["🐻","Bear"],["🍌","Banana"],["🦋","Butterfly"],["🚌","Bus"],["🐝","Bee"],["🚲","Bicycle"],["📚","Book"],["🛏️","Bed"],["🦇","Bat"],["🫐","Blueberry"],["🧱","Brick"],["🛶","Boat"]],"C":[["🚗","Car"],["🍰","Cake"],["🐄","Cow"],["🥕","Carrot"],["🕯️","Candle"],["🦀","Crab"],["☁️","Cloud"],["🐪","Camel"],["🧀","Cheese"],["🕰️","Clock"],["🧥","Coat"],["🥥","Coconut"]],"D":[["🦆","Duck"],["🍩","Doughnut"],["🦖","Dinosaur"],["🥁","Drum"],["🚪","Door"],["🐬","Dolphin"],["🦌","Deer"],["💎","Diamond"],["🪆","Doll"],["🪁","Delta kite"],["🧸","Daisy"],["🎈","Donkey"]],"E":[["🥚","Egg"],["🦅","Eagle"],["👂","Ear"],["✉️","Envelope"],["🌍","Earth"],["🧝","Elf"],["🧽","Eraser"],["🚪","Exit"],["🧹","Escalator"],["🧸","Engine"],["🎈","Elbow"],["🧩","Earring"]],"F":[["🦊","Fox"],["🌸","Flower"],["🐸","Frog"],["🍟","Fries"],["🪶","Feather"],["🍴","Fork"],["🦩","Flamingo"],["🪭","Fan"],["🧸","Flag"],["🎈","Flute"],["🧩","Frame"],["🪀","Fountain"]],"G":[["🍇","Grapes"],["🐐","Goat"],["🎸","Guitar"],["🎁","Gift"],["🦍","Gorilla"],["🧤","Glove"],["👻","Ghost"],["🌎","Globe"],["🧸","Garden"],["🎈","Gate"],["🧩","Goose"],["🪀","Gum"]],"H":[["🏠","House"],["🎩","Hat"],["❤️","Heart"],["🦔","Hedgehog"],["🚁","Helicopter"],["🍯","Honey"],["🔨","Hammer"],["🐹","Hamster"],["🎈","Harp"],["🧩","Hill"],["🪀","Hoop"],["🧸","Hook"]],"I":[["🧊","Ice"],["🦎","Iguana"],["🖋️","Ink"],["🏝️","Island"],["🐞","Insect"],["🫒","Olive"],["🧲","Iron"],["🧸","Inchworm"],["🎈","Igloo"],["🧩","Instrument"],["🪀","Icicle"],["🧸","Iceberg"]],"J":[["🧥","Jacket"],["🪼","Jellyfish"],["🫙","Jar"],["💎","Jewel"],["🛩️","Jet"],["🤹","Juggler"],["🧩","Jigsaw"],["🧸","Jeans"],["🎈","Jeep"],["🧩","Jelly"],["🪀","Joystick"],["🧸","Jockey"]],"K":[["🪁","Kite"],["🔑","Key"],["🐨","Koala"],["🥝","Kiwi"],["👑","King"],["🧶","Knitting"],["🧸","Kettle"],["🎈","Keyboard"],["🧩","Knee"],["🪀","Knife"],["🧸","Kiosk"],["🧸","Kebab"]],"L":[["🍋","Lemon"],["🦎","Lizard"],["💡","Lamp"],["🍃","Leaf"],["🦞","Lobster"],["🪜","Ladder"],["🔒","Lock"],["🚂","Locomotive"],["🧸","Lollipop"],["🎈","Lamb"],["🧩","Lime"],["🪀","Lunchbox"]],"M":[["🌙","Moon"],["🥛","Milk"],["🍄","Mushroom"],["🗺️","Map"],["🧤","Mitten"],["🚇","Metro"],["🪞","Mirror"],["🥭","Mango"],["🧸","Mouse"],["🎈","Motorbike"],["🧩","Marble"],["🪀","Mask"]],"N":[["🪺","Nest"],["📰","Newspaper"],["📓","Notebook"],["🌰","Nut"],["🪡","Needle"],["🪢","Net"],["🌃","Night"],["🧭","Navigation"],["🧸","Nail"],["🎈","Noodle"],["🧩","Necklace"],["🪀","Nectarine"]],"O":[["🍊","Orange"],["🦉","Owl"],["🧅","Onion"],["🦦","Otter"],["🥣","Oatmeal"],["🎻","Orchestra"],["🧸","Ostrich"],["🎈","Oven"],["🪀","Overalls"],["🧸","Orchid"],["🧸","Oar"],["🧸","Oword12"]],"P":[["🐼","Panda"],["🍕","Pizza"],["🐧","Penguin"],["✏️","Pencil"],["🥞","Pancake"],["🫛","Peas"],["🧸","Pumpkin"],["🎈","Pillow"],["🧩","Pinecone"],["🪀","Pan"],["🧸","Pear"],["🧸","Parachute"]],"Q":[["🪶","Quill"],["🧵","Quilt"],["🪙","Quarter"],["🧪","Quartz"],["🧀","Quesadilla"],["❓","Question"],["🧸","Quokka"],["🎈","Quail"],["🧩","Quiver"],["🪀","Quince"],["🧸","Qword11"],["🧸","Qword12"]],"R":[["🌈","Rainbow"],["🚀","Rocket"],["🤖","Robot"],["🌹","Rose"],["🍚","Rice"],["🦏","Rhino"],["📻","Radio"],["🧸","Ruler"],["🎈","Ring"],["🧩","Raccoon"],["🪀","Rake"],["🧸","Robe"]],"S":[["⭐","Star"],["🐍","Snake"],["🚢","Ship"],["🍓","Strawberry"],["🧦","Sock"],["🐑","Sheep"],["🥪","Sandwich"],["🛷","Sled"],["🧸","Spoon"],["🎈","Swing"],["🧩","Shirt"],["🪀","Shell"]],"T":[["🚂","Train"],["🌳","Tree"],["🍅","Tomato"],["🐢","Turtle"],["☎️","Telephone"],["🦃","Turkey"],["🪥","Toothbrush"],["🧸","Tent"],["🎈","Truck"],["🧩","Trophy"],["🪀","Towel"],["🧸","Tap"]],"U":[["🦄","Unicorn"],["🩳","Underwear"],["🪕","Ukulele"],["🧑‍🚒","Uniform"],["🫗","Urn"],["🦔","Urchin"],["🧸","Unicycle"],["🎈","Umpire"],["🧩","Udon"],["🪀","Utensil"],["🧸","Uword11"],["🧸","Uword12"]],"V":[["🎻","Violin"],["🌋","Volcano"],["🥕","Vegetable"],["🦅","Vulture"],["🦺","Vest"],["🏐","Volleyball"],["🌷","Violet"],["🧸","Vacuum"],["🧩","Vase"],["🪀","Veil"],["🧸","Vword11"],["🧸","Vword12"]],"W":[["🐳","Whale"],["🍉","Watermelon"],["🐺","Wolf"],["🪱","Worm"],["🪟","Window"],["🧇","Waffle"],["🛞","Wheel"],["🧸","Web"],["🎈","Wig"],["🧩","Whistle"],["🪀","Wagon"],["🧸","Wword12"]],"X":[["🎼","Xylophone"],["🌱","Xylem"],["❌","X mark"],["🦴","X-ray bone"],["💡","Xenon lamp"],["🧸","Xerox"],["🎈","Xerus"],["🧩","Xyst"],["🪀","Xebec"],["🧸","Xword10"],["🧸","Xword11"],["🧸","Xword12"]],"Y":[["🪀","Yo-yo"],["🧶","Yarn"],["🛥️","Yacht"],["🧘","Yoga"],["🐃","Yak"],["🧸","Yam"],["🎈","Yoyo"],["🧩","Yolk"],["🪀","Yurt"],["🧸","Yword10"],["🧸","Yword11"],["🧸","Yword12"]],"Z":[["🤐","Zipper"],["0️⃣","Zero"],["⚡","Zap"],["🧟","Zombie"],["🦓","Zebra toy"],["🧸","Zucchini"],["🎈","Zebu"],["🧩","Zither"],["🪀","Zinnia"],["🧸","Zword10"],["🧸","Zword11"],["🧸","Zword12"]]}};
 const numberNames=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
-const phonics=["ah","buh","kuh","duh","eh","fff","guh","huh","ih","juh","kuh","lll","mmm","nnn","oh","puh","kwuh","rrr","sss","tuh","uh","vuh","wuh","ks","yuh","zzz"];
+const primary={
+ A:["🍎","Apple"],B:["⚽","Ball"],C:["🐱","Cat"],D:["🐶","Dog"],E:["🐘","Elephant"],F:["🐟","Fish"],G:["🦒","Giraffe"],H:["🐴","Horse"],I:["🍦","Ice cream"],J:["🧃","Juice"],K:["🦘","Kangaroo"],L:["🦁","Lion"],M:["🐵","Monkey"],N:["👃","Nose"],O:["🐙","Octopus"],P:["🦜","Parrot"],Q:["👸","Queen"],R:["🐰","Rabbit"],S:["☀️","Sun"],T:["🐯","Tiger"],U:["☂️","Umbrella"],V:["🚐","Van"],W:["⌚","Watch"],X:["🩻","X-ray"],Y:["🥛","Yoghurt"],Z:["🦓","Zebra"]
+};
 const $=id=>document.getElementById(id);
-let mode="letters",page="home",index=0,voice=null;
+let mode="letters",index=0,slow=false,voice=null;
 function chooseVoice(){
  if(!("speechSynthesis"in window))return;
- const all=speechSynthesis.getVoices();
- const english=all.filter(v=>/^en(-|$)/i.test(v.lang));
- const femaleNames=/female|woman|samantha|serena|victoria|karen|moira|tessa|susan|sonia|libby|aria|jenny|zira|hazel|google uk english female/i;
- voice=english.find(v=>/^en-GB/i.test(v.lang)&&femaleNames.test(v.name))||
-       english.find(v=>femaleNames.test(v.name))||
-       english.find(v=>/^en-GB/i.test(v.lang))||english[0]||null;
+ const all=speechSynthesis.getVoices(),english=all.filter(v=>/^en(-|$)/i.test(v.lang));
+ const female=/female|woman|samantha|serena|victoria|karen|moira|tessa|susan|sonia|libby|aria|jenny|zira|hazel|google uk english female/i;
+ voice=english.find(v=>/^en-GB/i.test(v.lang)&&female.test(v.name))||english.find(v=>female.test(v.name))||english.find(v=>/^en-GB/i.test(v.lang))||english[0]||null;
 }
 if("speechSynthesis"in window){chooseVoice();speechSynthesis.onvoiceschanged=chooseVoice;}
 function speak(text){
  if(!("speechSynthesis"in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.78;u.pitch=1.12;
- if(voice)u.voice=voice;
- speechSynthesis.speak(u);
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;if(voice)u.voice=voice;speechSynthesis.speak(u);
 }
-function headerBack(){return `<div class="detailtop"><button class="topbtn" id="backBtn">← Back</button><span class="progress">${mode==="letters"?"Alphabet":"Number"} ${index+1} / ${mode==="letters"?26:21}</span></div>`;}
+function updateSpeed(){ $("speedBtn").textContent=slow?"🐢 Slow":"▶ Normal"; }
 function showHome(){
- page="home";$("screen").innerHTML=`<div class="home">
- <button class="modecard" id="lettersBtn"><span>🔤</span>Alphabets</button>
- <button class="modecard" id="numbersBtn"><span>🔢</span>Numbers</button>
- </div>`;
- $("lettersBtn").onclick=()=>{mode="letters";showPicker();};
- $("numbersBtn").onclick=()=>{mode="numbers";showPicker();};
+ $("screen").innerHTML=`<div class="home"><button class="modecard" id="lettersBtn"><span>🔤</span>Alphabets</button><button class="modecard" id="numbersBtn"><span>🔢</span>Numbers</button></div>`;
+ $("lettersBtn").onclick=()=>{mode="letters";showPicker();};$("numbersBtn").onclick=()=>{mode="numbers";showPicker();};
 }
 function showPicker(){
- page="picker";
  const isLetters=mode==="letters",count=isLetters?26:21;
  const items=Array.from({length:count},(_,i)=>isLetters?String.fromCharCode(65+i):String(i));
- $("screen").innerHTML=`<div class="gridpage"><p class="pageTitle">${isLetters?"Choose a letter":"Choose a number"}</p><div class="pickgrid">${items.map((v,i)=>`<button class="pick" data-i="${i}">${v}</button>`).join("")}</div></div>`;
+ $("screen").innerHTML=`<div class="gridpage"><p class="pageTitle">${isLetters?"Choose a letter":"Choose a number"}</p><div class="pickgrid">${items.map((v,i)=>{const a=primary[v];return `<button class="pick" data-i="${i}">${isLetters?`<span class="pickletter">${v}</span><span class="pickpic">${a[0]}</span><span class="pickword">${a[1]}</span>`:`<span class="pickletter">${v}</span><span class="pickpic">🔢</span><span class="pickword">${numberNames[i]}</span>`}</button>`}).join("")}</div></div>`;
  document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{index=+b.dataset.i;showDetail();});
 }
-function tileMarkup(emoji,word){return `<button class="tile" data-say="${word.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"><span class="pic">${emoji}</span><span class="word">${word}</span></button>`;}
 function showDetail(){
- page="detail";
- const isLetters=mode==="letters";
- let tiles="",center="",speakText="";
+ const isLetters=mode==="letters",max=isLetters?25:20;
+ const slots=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[3,1],[3,4],[4,1],[4,2],[4,3],[4,4]];
+ let tiles="",center="",sayCenter="";
  if(isLetters){
-   const letter=String.fromCharCode(65+index),items=DATA.letters[letter];
-   // Nine pictures arranged around the central letter.
-   const positions=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[4,1],[4,2],[4,4]];
-   tiles=items.map(([emoji,word],i)=>`<button class="tile" style="grid-row:${positions[i][0]};grid-column:${positions[i][1]}" data-say="${word.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"><span class="pic">${emoji}</span><span class="word">${word}</span></button>`).join("");
-   center=`<button class="centerbutton" id="centerSpeak" aria-label="Hear the letter sound"><span class="big">${letter}</span><span class="phonics">${phonics[index]}</span></button>`;
-   speakText=phonics[index];
+   const letter=String.fromCharCode(65+index),main=primary[letter],items=DATA.letters[letter];
+   tiles=items.slice(0,12).map(([emoji,word],i)=>`<button class="tile" style="grid-row:${slots[i][0]};grid-column:${slots[i][1]}" data-say="${word.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"><span class="pic">${emoji}</span><span class="word">${word}</span></button>`).join("");
+   center=`<button class="centerbutton" id="centerSpeak" aria-label="Hear ${letter}"><span class="big">${letter}</span><span class="primarypic">${main[0]}</span><span class="primaryword">${main[1]}</span></button>`;
+   sayCenter=letter;
  }else{
-   const n=index;
-   let choices=new Set([n]);
-   for(let d=1;choices.size<9;d++){if(n-d>=0)choices.add(n-d);if(n+d<=20)choices.add(n+d);}
-   for(let k=0;k<=20&&choices.size<9;k++)choices.add(k);
+   const n=index,choices=new Set([n]);for(let d=1;choices.size<9;d++){if(n-d>=0)choices.add(n-d);if(n+d<=20)choices.add(n+d);}
    const arr=[...choices].sort((a,b)=>((a*7+n*3)%23)-((b*7+n*3)%23));
-   const positions=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[4,1],[4,2],[4,4]];
+   const positions=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[3,1],[3,4],[4,1]];
    tiles=arr.map((v,i)=>`<button class="tile" style="grid-row:${positions[i][0]};grid-column:${positions[i][1]}" data-number="${v}"><span class="numberdots">${Array.from({length:v},()=>'<i class="dot"></i>').join("")||'<span class="numlabel">—</span>'}</span><span class="numlabel">${v} · ${numberNames[v]}</span></button>`).join("");
-   center=`<button class="centerbutton" id="centerSpeak" aria-label="Hear the number"><span class="big">${n}</span><span class="phonics">${numberNames[n]}</span></button>`;
-   speakText=numberNames[n];
+   center=`<button class="centerbutton" id="centerSpeak"><span class="big">${n}</span><span class="primaryword">${numberNames[n]}</span></button>`;sayCenter=numberNames[n];
  }
- $("screen").innerHTML=`<div class="detail">${headerBack()}<div class="board" id="board">${tiles}${center}</div><div class="bottom"><button class="navbtn" id="prevBtn" ${index===0?"disabled":""}>←</button><button class="navbtn" id="nextBtn" ${index===(isLetters?25:20)?"disabled":""}>→</button></div></div>`;
- $("backBtn").onclick=showPicker;
- $("centerSpeak").onclick=()=>speak(speakText);
+ $("screen").innerHTML=`<div class="detail"><div class="detailtop"><button class="topbtn" id="backBtn">← Back</button><span class="progress">${isLetters?"Letter":"Number"} ${index+1} / ${isLetters?26:21}</span></div><div class="board" id="board">${tiles}${center}</div><div class="bottom"><button class="navbtn" id="prevBtn" ${index===0?"disabled":""}>←</button><button class="navbtn" id="nextBtn" ${index===max?"disabled":""}>→</button></div></div>`;
+ $("backBtn").onclick=showPicker;$("centerSpeak").onclick=()=>speak(sayCenter);
  document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
- document.querySelectorAll("[data-number]").forEach(b=>b.onclick=()=>{const v=+b.dataset.number;speak(numberNames[v]);});
- $("prevBtn").onclick=()=>{if(index>0){index--;showDetail();}};
- $("nextBtn").onclick=()=>{if(index<(isLetters?25:20)){index++;showDetail();}};
+ document.querySelectorAll("[data-number]").forEach(b=>b.onclick=()=>speak(numberNames[+b.dataset.number]));
+ $("prevBtn").onclick=()=>{if(index>0){index--;showDetail();}};$("nextBtn").onclick=()=>{if(index<max){index++;showDetail();}};
  enableSwipe($("board"));
 }
 function enableSwipe(el){
- let startX=0,startY=0;
- el.addEventListener("touchstart",e=>{const t=e.changedTouches[0];startX=t.clientX;startY=t.clientY;},{passive:true});
- el.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){const max=mode==="letters"?25:20;if(dx<0&&index<max)index++;else if(dx>0&&index>0)index--;showDetail();}},{passive:true});
+ let x=0,y=0;el.addEventListener("touchstart",e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
+ el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){const max=mode==="letters"?25:20;if(dx<0&&index<max)index++;else if(dx>0&&index>0)index--;showDetail();}},{passive:true});
 }
-$("homeBtn").onclick=showHome;
-showHome();
-</script>
-</body></html>
+$("homeBtn").onclick=showHome;$("speedBtn").onclick=()=>{slow=!slow;updateSpeed();};
+updateSpeed();showHome();
+</script></body></html>
