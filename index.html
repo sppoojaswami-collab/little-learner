@@ -14,13 +14,15 @@ h1{font-size:clamp(17px,3.8vw,25px);margin:0;font-weight:950}
 .headright{display:flex;gap:5px;align-items:center}
 .topbtn,.navbtn{border:0;border-radius:12px;background:white;padding:7px 10px;font-size:clamp(12px,2.7vw,15px);font-weight:900;box-shadow:0 2px 8px #30205f16;white-space:nowrap}
 #screen{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.home{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
-.modecard{border:3px solid white;border-radius:25px;background:#fff;box-shadow:0 5px 16px #30205f18;font-size:clamp(22px,5vw,36px);font-weight:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:150px}
-.modecard span{font-size:clamp(44px,10vw,76px)}
+.home{height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(8px,3vw,26px);border:4px dashed #fff;border-radius:28px;background:radial-gradient(circle at 12% 18%,#fff8a8 0 7%,transparent 7.5%),radial-gradient(circle at 88% 78%,#b8f3d0 0 9%,transparent 9.5%),linear-gradient(145deg,#b8f2ff,#d8ffc9 48%,#ffe0ed);position:relative;overflow:hidden}
+.homebanner{text-align:center;font-size:clamp(20px,5vw,34px);font-weight:1000;color:#315b42;text-shadow:2px 2px #fff;margin:0}.zoostrip{text-align:center;font-size:clamp(24px,6vw,42px);letter-spacing:clamp(3px,2vw,14px);line-height:1.15}
+.modecards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modecard{border:4px solid white;border-radius:25px;background:linear-gradient(145deg,#fff,#fff0b8);box-shadow:0 6px 0 #429a7850,0 8px 18px #30205f18;font-size:clamp(20px,5vw,34px);font-weight:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:clamp(145px,28vh,240px);color:#58358b}
+.modecard:nth-child(2){background:linear-gradient(145deg,#fff,#c8f4ff);color:#187d78}.modecard span{font-size:clamp(48px,11vw,86px)}
 .gridpage{height:100%;display:flex;flex-direction:column;gap:6px;min-height:0}
 .pageTitle{text-align:center;font-weight:950;font-size:clamp(16px,3.6vw,22px);margin:0}
 .pickgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.pick{border:2px solid white;border-radius:12px;background:#fff;box-shadow:0 3px 9px #30205f14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;padding:1px}
+.pick{border:2px solid white;border-radius:12px;background:var(--pickbg,#fff);box-shadow:0 3px 9px #30205f14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;padding:1px}
 .pick .pickletter{font-size:clamp(18px,4vw,35px);line-height:1;font-weight:1000}
 .pick .pickpic{font-size:clamp(18px,3.6vw,31px);line-height:1.05}
 .pick .pickword{font-size:clamp(8px,1.35vw,11px);font-weight:850;line-height:1;white-space:nowrap}
@@ -30,14 +32,14 @@ h1{font-size:clamp(17px,3.8vw,25px);margin:0;font-weight:950}
 .board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap);touch-action:pan-y;user-select:none}
 .tile{border:2px solid white;border-radius:clamp(8px,1.7vw,15px);background:#fff;box-shadow:0 3px 10px #30205f14;display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px;overflow:hidden}
 .tile .pic{font-size:clamp(27px,7vw,65px);line-height:1.02}
-.tile .word{font-size:clamp(9px,1.7vw,14px);line-height:1.05;text-align:center;overflow-wrap:anywhere;font-weight:900}
+.tile .word{font-size:clamp(11px,2vw,16px);line-height:1.05;text-align:center;overflow-wrap:anywhere;font-weight:950;margin-top:auto;padding-bottom:3px}.tile .word .initial{font-size:1.22em;color:var(--letter-color);font-weight:1000}
 .centerbutton{grid-column:2/4;grid-row:2/4;border:4px solid white;border-radius:20px;background:#fff1a8;box-shadow:0 4px 14px #30205f20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;overflow:hidden}
 .big{font-size:clamp(52px,13vw,112px);line-height:.92;font-weight:1000;color:var(--purple);text-shadow:3px 4px 0 var(--pink)}
 .primarypic{font-size:clamp(24px,5.5vw,46px);line-height:1}
 .primaryword{font-size:clamp(11px,2.2vw,17px);font-weight:950;line-height:1.05}
-.numberdots{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(2px,.5vw,5px);max-width:100%;max-height:76%;overflow:hidden;padding:3px}
+.numberdots{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(1px,.35vw,4px);max-width:100%;max-height:80%;overflow:hidden;padding:2px}
 .dot{width:clamp(10px,2vw,17px);height:clamp(10px,2vw,17px);border-radius:50%;background:#4b91e8;display:block;box-shadow:inset -2px -2px 0 #0002}
-.numberdots .pic{font-size:clamp(10px,2.4vw,20px);line-height:1}.numlabel{font-size:clamp(9px,1.7vw,13px);font-weight:900}
+.numberdots .pic{font-size:clamp(9px,1.8vw,16px);line-height:1}.numlabel{font-size:clamp(9px,1.7vw,13px);font-weight:900}
 .bottom{height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;gap:10px}
 .navbtn{padding:4px 14px}
 .tap-pop{animation:tapPop .24s ease-out}
@@ -64,16 +66,18 @@ h1{font-size:clamp(17px,3.8vw,25px);margin:0;font-weight:950}
 }
 </style></head>
 <body><div id="app">
-<header><h1>🌈 Little Learners</h1><div class="headright"><button class="topbtn" id="speedBtn">▶ Normal</button><button class="topbtn" id="homeBtn">⌂ Home</button></div></header>
+<header><h1>🌈 Little Learners</h1><div class="headright"><button class="topbtn" id="speedBtn">▶ Normal</button><button class="topbtn" id="playBtn">▶ Play</button><button class="topbtn" id="homeBtn">⌂ Home</button></div></header>
 <div id="screen"></div></div>
 <script>
 const LETTERS={"A":[["🍎","Apple"],["🐜","Ant"],["✈️","Airplane"],["🐊","Alligator"],["💪","Arm"],["🏹","Arrow"],["🧑‍🚀","Astronaut"],["🪓","Axe"],["🌰","Acorn"],["🧑‍🍳","Apron"],["🚑","Ambulance"],["⚓","Anchor"]],"B":[["⚽","Ball"],["🐻","Bear"],["🍌","Banana"],["🚌","Bus"],["🐝","Bee"],["🐦","Bird"],["📘","Book"],["🛏️","Bed"],["🚤","Boat"],["🦇","Bat"],["🎈","Balloon"],["🥾","Boot"]],"C":[["🐱","Cat"],["🚗","Car"],["🎂","Cake"],["🐄","Cow"],["🥤","Cup"],["🧢","Cap"],["🦀","Crab"],["🥕","Carrot"],["🕯️","Candle"],["🕒","Clock"],["🍪","Cookie"],["🌽","Corn"]],"D":[["🐶","Dog"],["🦆","Duck"],["🥁","Drum"],["🚪","Door"],["🪆","Doll"],["🦌","Deer"],["🫏","Donkey"],["🦕","Dinosaur"],["🐬","Dolphin"],["🎲","Dice"],["🖥️","Desktop"],["👗","Dress"]],"E":[["🐘","Elephant"],["🥚","Egg"],["👂","Ear"],["🦅","Eagle"],["🌍","Earth"],["🚂","Engine"],["✉️","Envelope"],["🧽","Eraser"],["💪","Elbow"],["👁️","Eye"],["🐟","Eel"],["🫎","Elk"]],"F":[["🐟","Fish"],["🐸","Frog"],["🦊","Fox"],["🌼","Flower"],["🔥","Fire"],["🪭","Fan"],["🍴","Fork"],["🦶","Foot"],["🚩","Flag"],["🪶","Feather"],["🚜","Farm"],["🍟","Fries"]],"G":[["🦒","Giraffe"],["🐐","Goat"],["🍇","Grapes"],["🪿","Goose"],["🦍","Gorilla"],["🎁","Gift"],["🎸","Guitar"],["🥛","Glass"],["🌱","Grass"],["🚪","Gate"],["👻","Ghost"],["🧤","Glove"]],"H":[["🐴","Horse"],["🎩","Hat"],["🏠","House"],["✋","Hand"],["❤️","Heart"],["🐔","Hen"],["🦛","Hippo"],["🚁","Helicopter"],["🍯","Honey"],["🔨","Hammer"],["💇","Hair"],["🍔","Hamburger"]],"I":[["🍦","Ice cream"],["🧊","Ice"],["🏠","Igloo"],["🐞","Insect"],["🖋️","Ink"],["🏝️","Island"],["🧲","Iron"],["🌿","Ivy"],["📏","Inch"],["📥","Inbox"],["🦎","Iguana"],["🧸","Idol"]],"J":[["🧃","Juice"],["🍓","Jam"],["🫙","Jar"],["✈️","Jet"],["🚙","Jeep"],["🧥","Jacket"],["🍮","Jelly"],["🫙","Jug"],["👖","Jeans"],["💎","Jewel"],["🧩","Jigsaw"],["🦘","Jump"]],"K":[["🦘","Kangaroo"],["🪁","Kite"],["🔑","Key"],["👑","King"],["🐨","Koala"],["🥝","Kiwi"],["🐱","Kitten"],["🫖","Kettle"],["🍳","Kitchen"],["🦵","Knee"],["⌨️","Keyboard"],["👟","Kick"]],"L":[["🦁","Lion"],["🍃","Leaf"],["🍋","Lemon"],["💡","Lamp"],["🦵","Leg"],["🔒","Lock"],["🪜","Ladder"],["🍭","Lollipop"],["🐞","Ladybug"],["🪵","Log"],["👄","Lips"],["🦞","Lobster"]],"M":[["🐵","Monkey"],["🌙","Moon"],["🥛","Milk"],["🐭","Mouse"],["🥭","Mango"],["🍄","Mushroom"],["🗺️","Map"],["☕","Mug"],["🧤","Mitten"],["⛰️","Mountain"],["🏍️","Motorbike"],["🪞","Mirror"]],"N":[["👃","Nose"],["🪺","Nest"],["🥅","Net"],["🥜","Nut"],["💅","Nail"],["🧣","Neck"],["👩‍⚕️","Nurse"],["📓","Notebook"],["📰","Newspaper"],["🌙","Night"],["🍜","Noodles"],["📿","Necklace"]],"O":[["🐙","Octopus"],["🍊","Orange"],["🦉","Owl"],["🐂","Ox"],["🧅","Onion"],["🔥","Oven"],["🌊","Ocean"],["🪶","Ostrich"],["🫒","Olive"],["🚣","Oar"],["🦦","Otter"],["🥣","Oatmeal"]],"P":[["🦜","Parrot"],["🐷","Pig"],["🐼","Panda"],["🍕","Pizza"],["✏️","Pencil"],["🍐","Pear"],["🥔","Potato"],["✈️","Plane"],["🍽️","Plate"],["🐧","Penguin"],["🎃","Pumpkin"],["🍿","Popcorn"]],"Q":[["👸","Queen"],["🛏️","Quilt"],["🦆","Quack"],["❓","Quiz"],["❔","Question"],["🪙","Quarter"],["🐦","Quail"],["🚶","Queue"],["🏃","Quick"],["🤫","Quiet"],["🪶","Quill"],["💬","Quote"]],"R":[["🐰","Rabbit"],["🌧️","Rain"],["🌈","Rainbow"],["🤖","Robot"],["🌹","Rose"],["💍","Ring"],["🚀","Rocket"],["🍚","Rice"],["📏","Ruler"],["🪨","Rock"],["🪢","Rope"],["📻","Radio"]],"S":[["☀️","Sun"],["⭐","Star"],["🧦","Sock"],["🐍","Snake"],["🐑","Sheep"],["🚢","Ship"],["🥄","Spoon"],["👕","Shirt"],["🥪","Sandwich"],["🍓","Strawberry"],["👟","Shoe"],["🦭","Seal"]],"T":[["🐯","Tiger"],["🌳","Tree"],["🚂","Train"],["🚚","Truck"],["⛺","Tent"],["🚰","Tap"],["🪑","Table"],["🍅","Tomato"],["🐢","Turtle"],["🪥","Toothbrush"],["☎️","Telephone"],["🧸","Teddy"]],"U":[["☂️","Umbrella"],["🦄","Unicorn"],["👔","Uniform"],["🩲","Underwear"],["👨","Uncle"],["🚲","Unicycle"],["⬆️","Up"],["↩️","U-turn"],["🧑‍⚖️","Umpire"],["📦","Unpack"],["🩲","Underpants"],["🪜","Upstairs"]],"V":[["🚐","Van"],["🦺","Vest"],["🏺","Vase"],["🎻","Violin"],["🌋","Volcano"],["🥕","Vegetable"],["🦅","Vulture"],["🧹","Vacuum"],["🩺","Vet"],["🏐","Volleyball"],["🌿","Vine"],["🌷","Violet"]],"W":[["⌚","Watch"],["💧","Water"],["🐳","Whale"],["🛞","Wheel"],["🪟","Window"],["🪱","Worm"],["🐺","Wolf"],["🍉","Watermelon"],["🚃","Wagon"],["🕸️","Web"],["🧇","Waffle"],["🪽","Wing"]],"X":[["🩻","X-ray"],["🎼","Xylophone"],["📦","Box"],["🦊","Fox"],["6️⃣","Six"],["🥣","Mix"],["🕯️","Wax"],["🐂","Ox"],["🚕","Taxi"],["🚪","Exit"],["➕","Extra"],["🪓","Axe"]],"Y":[["🥣","Yoghurt"],["🪀","Yo-yo"],["🐃","Yak"],["🧶","Yarn"],["🛥️","Yacht"],["🥱","Yawn"],["🍠","Yam"],["🥚","Yolk"],["🧘","Yoga"],["🏡","Yard"],["🟡","Yellow"],["🦖","Dinosaur"]],"Z":[["🦓","Zebra"],["🤐","Zipper"],["0️⃣","Zero"],["🥒","Zucchini"],["🦓","Zebra"],["〰️","Zigzag"],["🌼","Zinnia"],["🦬","Zebu"],["🎻","Zither"],["🧟","Zombie"],["🔎","Zoom"],["🦓","Zebra"]]};
 const PRIMARY={"A":["🍎","Apple"],"B":["⚽","Ball"],"C":["🐱","Cat"],"D":["🐶","Dog"],"E":["🐘","Elephant"],"F":["🐟","Fish"],"G":["🦒","Giraffe"],"H":["🐴","Horse"],"I":["🍦","Ice cream"],"J":["🧃","Juice"],"K":["🦘","Kangaroo"],"L":["🦁","Lion"],"M":["🐵","Monkey"],"N":["👃","Nose"],"O":["🐙","Octopus"],"P":["🦜","Parrot"],"Q":["👸","Queen"],"R":["🐰","Rabbit"],"S":["☀️","Sun"],"T":["🐯","Tiger"],"U":["☂️","Umbrella"],"V":["🚐","Van"],"W":["⌚","Watch"],"X":["🩻","X-ray"],"Y":["🥣","Yogurt"],"Z":["🦓","Zebra"]};
-const NUMBER_ITEMS=[["⚽","Ball"],["🍎","Apple"],["✈️","Jet"],["⭐","Star"],["🐟","Fish"],["🚗","Car"],["🍌","Banana"],["🐱","Cat"],["🎈","Balloon"]];
-const plurals={Ball:"Balls",Apple:"Apples",Jet:"Jets",Star:"Stars",Fish:"Fish",Car:"Cars",Banana:"Bananas",Cat:"Cats",Balloon:"Balloons"};
+const NUMBER_ITEMS=[["⚽","Ball"],["🍎","Apple"],["✈️","Jet"],["⭐","Star"],["🐟","Fish"],["🚗","Car"],["🍌","Banana"],["🐱","Cat"],["🎈","Balloon"],["🍊","Orange"],["🦆","Duck"],["📚","Book"]];
+const NUM_PICS=["🥚","🦁","🐘","🦒","🐵","🦓","🐯","🐼","🦜","🐸","🦛","🐨","🦩","🐢","🦋","🐬","🦉","🐙","🦚","🦖","🦄"];
+const COLORS=["#ff6b6b","#ff9f1c","#2ec4b6","#5e60ce","#f15bb5","#00a8e8","#70c1b3","#f7b801","#9b5de5","#43aa8b","#f28482","#577590","#e76f51","#6a994e","#bc6c25","#4895ef","#b5179e","#2a9d8f","#e63946","#4361ee","#f72585"];
+const plurals={Ball:"Balls",Apple:"Apples",Jet:"Jets",Star:"Stars",Fish:"Fish",Car:"Cars",Banana:"Bananas",Cat:"Cats",Balloon:"Balloons",Orange:"Oranges",Duck:"Ducks",Book:"Books"};
 const numberNames=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
 const $=id=>document.getElementById(id);
-let mode="letters",index=0,slow=false,voice=null;
+let mode="letters",index=0,slow=false,voice=null,playing=false;
 function chooseVoice(){
  if(!("speechSynthesis"in window))return;
  const all=speechSynthesis.getVoices(),en=all.filter(v=>/^en(-|$)/i.test(v.lang));
@@ -86,14 +90,19 @@ function animate(el){el.classList.remove("tap-pop");void el.offsetWidth;el.class
 function speak(text,el){buzz();if(el)animate(el);if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;if(voice)u.voice=voice;speechSynthesis.speak(u);}
 function tap(el){buzz();animate(el);}
 function updateSpeed(){$("speedBtn").textContent=slow?"🐢 Slow":"▶ Normal";}
+function stopReading(){if("speechSynthesis"in window)speechSynthesis.cancel();playing=false;updatePlay();}
+function updatePlay(){$("playBtn").textContent=playing?"Ⅱ Pause":"▶ Play";$("playBtn").disabled=mode!=="letters";}
+function playAlphabet(){if(mode!=="letters")return;if(playing){if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.pause();playing=false;updatePlay();}else stopReading();return;}if(!("speechSynthesis"in window))return;const lines=[];for(let i=0;i<26;i++){const letter=String.fromCharCode(65+i),word=PRIMARY[letter][1];lines.push(`${letter}. ${letter} for ${word},`);}speechSynthesis.cancel();lines[25]=lines[25].replace(/,$/, ".");const u=new SpeechSynthesisUtterance(lines.join(" "));u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;if(voice)u.voice=voice;u.onend=()=>{playing=false;updatePlay();};u.onerror=()=>{playing=false;updatePlay();};playing=true;updatePlay();speechSynthesis.speak(u);}
 function showHome(){
- $("screen").innerHTML=`<div class="home"><button class="modecard" id="lettersBtn"><span>🔤</span>Alphabets</button><button class="modecard" id="numbersBtn"><span>🔢</span>Numbers</button></div>`;
- $("lettersBtn").onclick=()=>{mode="letters";showPicker();};$("numbersBtn").onclick=()=>{mode="numbers";showPicker();};
+ stopReading();
+ $("screen").innerHTML=`<div class="home"><p class="homebanner">🦁 Welcome to the Learning Zoo! 🐘</p><div class="zoostrip">🦒 🐒 🦓 🦜 🐯 🦛</div><div class="modecards"><button class="modecard" id="lettersBtn"><span>🔤</span>Alphabets</button><button class="modecard" id="numbersBtn"><span>🔢</span>Numbers</button></div><div class="zoostrip">🐸 🐢 🦋 🐬 🦉</div></div>`;
+ $("lettersBtn").onclick=()=>{mode="letters";showPicker();};$("numbersBtn").onclick=()=>{mode="numbers";showPicker();};updatePlay();
 }
 function showPicker(){
  const isLetters=mode==="letters",count=isLetters?26:21;
  const items=Array.from({length:count},(_,i)=>isLetters?String.fromCharCode(65+i):String(i));
- $("screen").innerHTML=`<div class="gridpage"><p class="pageTitle">${isLetters?"Choose a letter":"Choose a number"}</p><div class="pickgrid">${items.map((v,i)=>{const a=PRIMARY[v];return `<button class="pick" data-i="${i}">${isLetters?`<span class="pickletter">${v}</span><span class="pickpic">${a[0]}</span><span class="pickword">${a[1]}</span>`:`<span class="pickletter">${v}</span><span class="pickpic">🔢</span><span class="pickword">${numberNames[i]}</span>`}</button>`}).join("")}</div></div>`;
+ stopReading();
+ $("screen").innerHTML=`<div class="gridpage"><p class="pageTitle">${isLetters?"Choose a letter":"Choose a number"}</p><div class="pickgrid">${items.map((v,i)=>{const a=isLetters?PRIMARY[v]:null;return `<button class="pick" data-i="${i}" style="--pickbg:${isLetters?`hsl(${i*47%360} 92% 94%)`:`hsl(${i*43%360} 92% 93%)`}">${isLetters?`<span class="pickletter" style="color:${COLORS[i]}">${v}</span><span class="pickpic">${a[0]}</span><span class="pickword">${a[1]}</span>`:`<span class="pickletter" style="color:${COLORS[i]}">${v}</span><span class="pickpic">${NUM_PICS[i]}</span><span class="pickword">${numberNames[i]}</span>`}</button>`}).join("")}</div></div>`;updatePlay();
  document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{tap(b);index=+b.dataset.i;showDetail();});
 }
 const slots12=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[3,1],[3,4],[4,1],[4,2],[4,3],[4,4]];
@@ -102,12 +111,12 @@ function showDetail(){
  let tiles="",center="",centerSpeech="";
  if(isLetters){
   const letter=String.fromCharCode(65+index),main=PRIMARY[letter];
-  tiles=LETTERS[letter].map(([emoji,word],i)=>`<button class="tile" style="grid-row:${slots12[i][0]};grid-column:${slots12[i][1]}" data-say="${word}"><span class="pic">${emoji}</span><span class="word">${word}</span></button>`).join("");
+  tiles=LETTERS[letter].map(([emoji,word],i)=>`<button class="tile" style="grid-row:${slots12[i][0]};grid-column:${slots12[i][1]};--letter-color:${COLORS[index]}" data-say="${word}"><span class="pic">${emoji}</span><span class="word"><span class="initial">${word.charAt(0)}</span>${word.slice(1)}</span></button>`).join("");
   center=`<button class="centerbutton" id="centerSpeak" aria-label="Hear ${letter}"><span class="big">${letter}</span><span class="primarypic">${main[0]}</span><span class="primaryword">${main[1]}</span></button>`;
   centerSpeech=letter;
  }else{
-  const n=index,items=n>10?NUMBER_ITEMS.slice(0,4):NUMBER_ITEMS;
-  const slots=n>10?[[1,1],[1,4],[4,1],[4,4]]:[[1,1],[1,2],[1,3],[1,4],[2,1],[2,4],[3,1],[3,4],[4,1]];
+  const n=index,items=NUMBER_ITEMS;
+  const slots=slots12;
   tiles=items.map(([emoji,word],i)=>`<button class="tile" style="grid-row:${slots[i][0]};grid-column:${slots[i][1]}" data-say="${word}"><span class="numberdots">${Array.from({length:n},()=>`<span class="pic">${emoji}</span>`).join("")}</span><span class="word">${n} ${n===1?word:plurals[word]}</span></button>`).join("");
   center=`<button class="centerbutton" id="centerSpeak" aria-label="Hear ${numberNames[n]}"><span class="big">${n}</span><span class="primaryword">${numberNames[n]}</span></button>`;
   centerSpeech=numberNames[n];
@@ -124,6 +133,6 @@ function enableSwipe(el){
  let x=0,y=0;el.addEventListener("touchstart",e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
  el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){const max=mode==="letters"?25:20;if(dx<0&&index<max)index++;else if(dx>0&&index>0)index--;showDetail();}},{passive:true});
 }
-$("homeBtn").onclick=showHome;$("speedBtn").onclick=()=>{slow=!slow;updateSpeed();tap($("speedBtn"));};
-updateSpeed();showHome();
+$("homeBtn").onclick=showHome;$("speedBtn").onclick=()=>{slow=!slow;updateSpeed();tap($("speedBtn"));};$("playBtn").onclick=()=>{if(playing){speechSynthesis.pause();playing=false;updatePlay();}else if(speechSynthesis.paused){speechSynthesis.resume();playing=true;updatePlay();}else playAlphabet();};
+updateSpeed();updatePlay();showHome();
 </script></body></html>
