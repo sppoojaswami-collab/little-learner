@@ -87,19 +87,53 @@ function chooseVoice(){
 if("speechSynthesis"in window){chooseVoice();speechSynthesis.onvoiceschanged=chooseVoice;}
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(18);}catch(e){}}
 function animate(el){el.classList.remove("tap-pop");void el.offsetWidth;el.classList.add("tap-pop");}
-function speak(text,el){buzz();if(el)animate(el);if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;if(voice)u.voice=voice;speechSynthesis.speak(u);}
+function speak(text,el){
+ buzz();
+ if(el)animate(el);
+ const rate=slow?.62:.92;
+ if(window.AndroidTTS){
+  window.AndroidTTS.speak(String(text),rate);
+  return;
+ }
+ if(!("speechSynthesis"in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="en-GB";u.rate=rate;u.pitch=1.08;
+ if(voice)u.voice=voice;
+ speechSynthesis.speak(u);
+}
 function tap(el){buzz();animate(el);}
 function updateSpeed(){$("speedBtn").textContent=slow?"🐢 Slow":"▶ Normal";}
 function stopReading(){if("speechSynthesis"in window)speechSynthesis.cancel();playing=false;updatePlay();}
 function updatePlay(){$("playBtn").textContent=playing?"Ⅱ Pause":"▶ Play";$("playBtn").disabled=mode!=="letters";$("playBtn").style.display=(mode==="letters"&&document.querySelector(".pickgrid"))?"inline-block":"none";}
 let playToken=0,playStep=0,playTimer=null,playPaused=false;
 function playDelay(ms,token){return new Promise(resolve=>{const wait=()=>{playTimer=setTimeout(()=>{playTimer=null;if(token!==playToken)return;if(playPaused){wait();return;}resolve();},playPaused?100:ms);};wait();});}
-function playSpeech(text,token){return new Promise(resolve=>{if(token!==playToken||playPaused){resolve();return;}const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;if(voice)u.voice=voice;u.onend=()=>{if(token===playToken)resolve();};u.onerror=()=>{if(token===playToken)resolve();};speechSynthesis.speak(u);});}
+let nativeSpeechResolve=null;
+window.onNativeSpeechDone=function(id){
+ if(nativeSpeechResolve){const done=nativeSpeechResolve;nativeSpeechResolve=null;done();}
+};
+function playSpeech(text,token){
+ return new Promise(resolve=>{
+  if(token!==playToken||playPaused){resolve();return;}
+  if(window.AndroidTTS){
+   nativeSpeechResolve=()=>{if(token===playToken)resolve();};
+   window.AndroidTTS.speakWithId(String(text),slow?.62:.92,String(token));
+   return;
+  }
+  if(!("speechSynthesis"in window)){resolve();return;}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB";u.rate=slow?.62:.92;u.pitch=1.08;
+  if(voice)u.voice=voice;
+  u.onend=()=>{if(token===playToken)resolve();};
+  u.onerror=()=>{if(token===playToken)resolve();};
+  speechSynthesis.speak(u);
+ });
+}
 async function runAlphabet(token){for(let i=playStep;i<26;i++){if(token!==playToken||playPaused)return;playStep=i;document.querySelectorAll(".pick.reading").forEach(el=>el.classList.remove("reading"));const current=document.querySelector(`.pick[data-i="${i}"]`);if(current){current.classList.add("reading");}const letter=String.fromCharCode(65+i),word=PRIMARY[letter][1];await playSpeech(letter,token);if(token!==playToken||playPaused)return;await playDelay(slow?1250:850,token);if(token!==playToken||playPaused)return;await playSpeech(`${letter} for ${word}`,token);if(token!==playToken||playPaused)return;await playDelay(slow?650:400,token);}if(token===playToken){playing=false;playPaused=false;playStep=0;document.querySelectorAll(".pick.reading").forEach(el=>el.classList.remove("reading"));updatePlay();}}
-function playAlphabet(){if(mode!=="letters"||!("speechSynthesis"in window))return;if(playing){pauseAlphabet();return;}if(playPaused){resumeAlphabet();return;}stopReading();playStep=0;const token=++playToken;playing=true;playPaused=false;updatePlay();runAlphabet(token);}
-function pauseAlphabet(){if(!playing)return;playPaused=true;playing=false;if("speechSynthesis"in window)speechSynthesis.pause();updatePlay();}
+function playAlphabet(){if(mode!=="letters"||(!window.AndroidTTS&&!("speechSynthesis"in window)))return;if(playing){pauseAlphabet();return;}if(playPaused){resumeAlphabet();return;}stopReading();playStep=0;const token=++playToken;playing=true;playPaused=false;updatePlay();runAlphabet(token);}
+function pauseAlphabet(){if(!playing)return;playPaused=true;playing=false;if(window.AndroidTTS)window.AndroidTTS.stop();if(nativeSpeechResolve){const done=nativeSpeechResolve;nativeSpeechResolve=null;done();}if("speechSynthesis"in window)speechSynthesis.pause();updatePlay();}
 function resumeAlphabet(){if(!playPaused||mode!=="letters")return;playPaused=false;playing=true;if("speechSynthesis"in window&&speechSynthesis.paused)speechSynthesis.resume();updatePlay();}
-function stopReading(){playToken++;if(playTimer){clearTimeout(playTimer);playTimer=null;}if("speechSynthesis"in window)speechSynthesis.cancel();playing=false;playPaused=false;document.querySelectorAll(".pick.reading").forEach(el=>el.classList.remove("reading"));updatePlay();}
+function stopReading(){playToken++;if(playTimer){clearTimeout(playTimer);playTimer=null;}if(window.AndroidTTS)window.AndroidTTS.stop();if(nativeSpeechResolve){const done=nativeSpeechResolve;nativeSpeechResolve=null;done();}if("speechSynthesis"in window)speechSynthesis.cancel();playing=false;playPaused=false;document.querySelectorAll(".pick.reading").forEach(el=>el.classList.remove("reading"));updatePlay();}
 function updatePlay(){$("playBtn").textContent=playing?"Ⅱ Pause":"▶ Play";$("playBtn").disabled=mode!=="letters";$("playBtn").style.display=(mode==="letters"&&document.querySelector(".pickgrid"))?"inline-block":"none";}
 
 const COUNTRIES=[["Afghanistan","Asia","AF"],["Armenia","Asia","AM"],["Azerbaijan","Asia","AZ"],["Bahrain","Asia","BH"],["Bangladesh","Asia","BD"],["Bhutan","Asia","BT"],["Brunei","Asia","BN"],["Cambodia","Asia","KH"],["China","Asia","CN"],["Cyprus","Asia","CY"],["Georgia","Asia","GE"],["India","Asia","IN"],["Indonesia","Asia","ID"],["Iran","Asia","IR"],["Iraq","Asia","IQ"],["Israel","Asia","IL"],["Japan","Asia","JP"],["Jordan","Asia","JO"],["Kazakhstan","Asia","KZ"],["Kuwait","Asia","KW"],["Laos","Asia","LA"],["Lebanon","Asia","LB"],["Malaysia","Asia","MY"],["Maldives","Asia","MV"],["Mongolia","Asia","MN"],["Myanmar","Asia","MM"],["Nepal","Asia","NP"],["North Korea","Asia","KP"],["Oman","Asia","OM"],["Pakistan","Asia","PK"],["Palestine","Asia","PS"],["Philippines","Asia","PH"],["Qatar","Asia","QA"],["Saudi Arabia","Asia","SA"],["Singapore","Asia","SG"],["South Korea","Asia","KR"],["Sri Lanka","Asia","LK"],["Syria","Asia","SY"],["Taiwan","Asia","TW"],["Thailand","Asia","TH"],["Timor-Leste","Asia","TL"],["Turkey","Asia","TR"],["Turkmenistan","Asia","TM"],["United Arab Emirates","Asia","AE"],["Uzbekistan","Asia","UZ"],["Vietnam","Asia","VN"],["Yemen","Asia","YE"],["Albania","Europe","AL"],["Andorra","Europe","AD"],["Austria","Europe","AT"],["Belarus","Europe","BY"],["Belgium","Europe","BE"],["Bosnia and Herzegovina","Europe","BA"],["Bulgaria","Europe","BG"],["Croatia","Europe","HR"],["Czechia","Europe","CZ"],["Denmark","Europe","DK"],["Estonia","Europe","EE"],["Finland","Europe","FI"],["France","Europe","FR"],["Germany","Europe","DE"],["Greece","Europe","GR"],["Hungary","Europe","HU"],["Iceland","Europe","IS"],["Ireland","Europe","IE"],["Italy","Europe","IT"],["Kosovo","Europe","XK"],["Latvia","Europe","LV"],["Liechtenstein","Europe","LI"],["Lithuania","Europe","LT"],["Luxembourg","Europe","LU"],["Malta","Europe","MT"],["Moldova","Europe","MD"],["Monaco","Europe","MC"],["Montenegro","Europe","ME"],["Netherlands","Europe","NL"],["North Macedonia","Europe","MK"],["Norway","Europe","NO"],["Poland","Europe","PL"],["Portugal","Europe","PT"],["Romania","Europe","RO"],["Russia","Europe","RU"],["San Marino","Europe","SM"],["Serbia","Europe","RS"],["Slovakia","Europe","SK"],["Slovenia","Europe","SI"],["Spain","Europe","ES"],["Sweden","Europe","SE"],["Switzerland","Europe","CH"],["Ukraine","Europe","UA"],["United Kingdom","Europe","GB"],["Vatican City","Europe","VA"],["Algeria","Africa","DZ"],["Angola","Africa","AO"],["Benin","Africa","BJ"],["Botswana","Africa","BW"],["Burkina Faso","Africa","BF"],["Burundi","Africa","BI"],["Cabo Verde","Africa","CV"],["Cameroon","Africa","CM"],["Central African Republic","Africa","CF"],["Chad","Africa","TD"],["Comoros","Africa","KM"],["Democratic Republic of the Congo","Africa","CD"],["Djibouti","Africa","DJ"],["Egypt","Africa","EG"],["Equatorial Guinea","Africa","GQ"],["Eritrea","Africa","ER"],["Eswatini","Africa","SZ"],["Ethiopia","Africa","ET"],["Gabon","Africa","GA"],["Gambia","Africa","GM"],["Ghana","Africa","GH"],["Guinea","Africa","GN"],["Guinea-Bissau","Africa","GW"],["Ivory Coast","Africa","CI"],["Kenya","Africa","KE"],["Lesotho","Africa","LS"],["Liberia","Africa","LR"],["Libya","Africa","LY"],["Madagascar","Africa","MG"],["Malawi","Africa","MW"],["Mali","Africa","ML"],["Mauritania","Africa","MR"],["Mauritius","Africa","MU"],["Morocco","Africa","MA"],["Mozambique","Africa","MZ"],["Namibia","Africa","NA"],["Niger","Africa","NE"],["Nigeria","Africa","NG"],["Republic of the Congo","Africa","CG"],["Rwanda","Africa","RW"],["Sao Tome and Principe","Africa","ST"],["Senegal","Africa","SN"],["Seychelles","Africa","SC"],["Sierra Leone","Africa","SL"],["Somalia","Africa","SO"],["South Africa","Africa","ZA"],["South Sudan","Africa","SS"],["Sudan","Africa","SD"],["Tanzania","Africa","TZ"],["Togo","Africa","TG"],["Tunisia","Africa","TN"],["Uganda","Africa","UG"],["Zambia","Africa","ZM"],["Zimbabwe","Africa","ZW"],["Antigua and Barbuda","North America","AG"],["Bahamas","North America","BS"],["Barbados","North America","BB"],["Belize","North America","BZ"],["Canada","North America","CA"],["Costa Rica","North America","CR"],["Cuba","North America","CU"],["Dominica","North America","DM"],["Dominican Republic","North America","DO"],["El Salvador","North America","SV"],["Grenada","North America","GD"],["Guatemala","North America","GT"],["Haiti","North America","HT"],["Honduras","North America","HN"],["Jamaica","North America","JM"],["Mexico","North America","MX"],["Nicaragua","North America","NI"],["Panama","North America","PA"],["Saint Kitts and Nevis","North America","KN"],["Saint Lucia","North America","LC"],["Saint Vincent and the Grenadines","North America","VC"],["Trinidad and Tobago","North America","TT"],["United States","North America","US"],["Argentina","South America","AR"],["Bolivia","South America","BO"],["Brazil","South America","BR"],["Chile","South America","CL"],["Colombia","South America","CO"],["Ecuador","South America","EC"],["Guyana","South America","GY"],["Paraguay","South America","PY"],["Peru","South America","PE"],["Suriname","South America","SR"],["Uruguay","South America","UY"],["Venezuela","South America","VE"],["Australia","Oceania","AU"],["Fiji","Oceania","FJ"],["Kiribati","Oceania","KI"],["Marshall Islands","Oceania","MH"],["Micronesia","Oceania","FM"],["Nauru","Oceania","NR"],["New Zealand","Oceania","NZ"],["Palau","Oceania","PW"],["Papua New Guinea","Oceania","PG"],["Samoa","Oceania","WS"],["Solomon Islands","Oceania","SB"],["Tonga","Oceania","TO"],["Tuvalu","Oceania","TV"],["Vanuatu","Oceania","VU"]];
